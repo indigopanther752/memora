@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resources | Memora</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Abhaya+Libre:wght@800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F7F5F0;
+      --green: #609181;
+      --dark: #26302B;
+      --sage: #DCE9DF;
+      --mint: #A9C8BD;
+      --tan: #DFC69A;
+      --gold: #C89F5D;
+      --label: #44695C;
+      --muted: #59675F;
+      --border: #DFE5DE;
+      --shadow: 0px 18px 50px rgba(52, 68, 58, 0.06);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--dark);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+    }
+    a:focus-visible, button:focus-visible, summary:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    .page { max-width: 1268px; margin: 0 auto; padding: 40px 16px 0; }
+
+    /* Header bar (matches main page) */
+    .topbar {
+      min-height: 96px;
+      padding: 16px 53px;
+      background: var(--green);
+      border-radius: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand {
+      color: var(--bg);
+      font-family: 'Abhaya Libre', serif;
+      font-weight: 800;
+      font-size: 40px;
+      line-height: 48px;
+      text-decoration: none;
+    }
+    .nav { display: flex; gap: 16px; flex-wrap: wrap; }
+    .pill {
+      min-height: 48px;
+      min-width: 140px;
+      padding: 0 24px;
+      background: var(--bg);
+      color: var(--dark);
+      border-radius: 9999px;
+      box-shadow: 0px 1px 2px -1px rgba(0,0,0,.10), 0px 1px 3px rgba(0,0,0,.10);
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      text-decoration: none;
+      font-size: 18px;
+      font-weight: 500;
+    }
+    .pill:hover { background: #fff; }
+    .pill.current { background: var(--dark); color: var(--bg); font-weight: 600; }
+
+    main { max-width: 1162px; margin: 0 auto; padding-bottom: 96px; }
+
+    /* Hero */
+    .hero {
+      margin-top: 64px;
+      min-height: 280px;
+      padding: 40px;
+      position: relative;
+      overflow: hidden;
+      background: var(--sage);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+    }
+    .hero > * { position: relative; z-index: 1; }
+    .eyebrow {
+      color: var(--label);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 1.68px;
+      text-transform: uppercase;
+    }
+    .hero h1 {
+      margin: 16px 0 0;
+      max-width: 560px;
+      font-family: 'Abhaya Libre', serif;
+      font-weight: 800;
+      font-size: 60px;
+      line-height: 61px;
+    }
+    .hero p {
+      margin: 20px 0 0;
+      max-width: 560px;
+      color: #42524A;
+      font-size: 20px;
+      line-height: 32px;
+    }
+    .hero .circle-lg {
+      position: absolute; z-index: 0;
+      width: 208px; height: 208px; right: -30px; bottom: -40px;
+      background: rgba(197, 159, 96, 0.25); border-radius: 9999px;
+    }
+    .hero .circle-sm {
+      position: absolute; z-index: 0;
+      width: 80px; height: 80px; right: 110px; bottom: 50px;
+      background: rgba(255, 255, 255, 0.55); border-radius: 9999px;
+    }
+
+    /* Emergency note */
+    .urgent {
+      margin-top: 28px;
+      padding: 20px 28px;
+      background: var(--tan);
+      border-radius: 20px;
+      color: #493D2D;
+      font-size: 17px;
+    }
+    .urgent strong { color: var(--dark); }
+
+    h2.section {
+      margin: 52px 0 0;
+      font-size: 28px;
+      font-weight: 600;
+      line-height: 34px;
+    }
+    .section-sub { margin: 6px 0 0; color: var(--muted); font-size: 16px; }
+
+    /* Filters */
+    .filters { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0; }
+    .filters button {
+      min-height: 44px;
+      padding: 0 20px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--dark);
+      border-radius: 9999px;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .filters button[aria-pressed="true"] {
+      background: var(--dark);
+      color: var(--bg);
+      border-color: var(--dark);
+    }
+
+    /* Resource cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 28px;
+    }
+    .card {
+      padding: 28px;
+      background: #fff;
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      outline: 0.67px solid var(--border);
+      outline-offset: -0.67px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .card[hidden] { display: none; }
+    .tag {
+      align-self: flex-start;
+      padding: 2px 12px;
+      background: var(--sage);
+      color: var(--label);
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .8px;
+      text-transform: uppercase;
+    }
+    .card h3 {
+      margin: 6px 0 0;
+      font-family: 'Abhaya Libre', serif;
+      font-weight: 800;
+      font-size: 26px;
+      line-height: 30px;
+    }
+    .card p { margin: 0; color: var(--muted); font-size: 16px; line-height: 24px; }
+    .card .phone { color: var(--dark); font-weight: 600; }
+    .card a.link {
+      margin-top: auto;
+      align-self: flex-start;
+      padding: 10px 22px;
+      background: var(--dark);
+      color: var(--bg);
+      border-radius: 9999px;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 600;
+    }
+    .card a.link:hover { background: #3a4a41; }
+
+    /* Tips */
+    .tips { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 28px; margin-top: 20px; align-items: start; }
+    details {
+      padding: 22px 28px;
+      border-radius: 24px;
+      box-shadow: 0px 2px 8px rgba(0,0,0,.06);
+    }
+    details:nth-child(3n+1) { background: var(--mint); }
+    details:nth-child(3n+2) { background: var(--tan); }
+    details:nth-child(3n)   { background: var(--sage); }
+    summary {
+      cursor: pointer;
+      font-family: 'Abhaya Libre', serif;
+      font-weight: 800;
+      font-size: 28px;
+      line-height: 34px;
+    }
+    details ul { margin: 14px 0 0; padding-left: 1.2rem; font-size: 16px; line-height: 25px; color: #2f3b34; }
+    details li { margin-bottom: 8px; }
+
+    .disclaimer {
+      margin-top: 52px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    @media (max-width: 700px) {
+      .topbar { padding: 16px 24px; }
+      .hero { padding: 28px; }
+      .hero h1 { font-size: 42px; line-height: 44px; }
+      .hero p { font-size: 17px; line-height: 27px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- Header bar -->
+    <header class="topbar">
+      <a class="brand" href="index.html">Memora</a>
+      <nav class="nav" aria-label="Main">
+        <a class="pill" href="index.html">Home</a>
+        <a class="pill current" href="resources.html" aria-current="page">Resources</a>
+      </nav>
+    </header>
+
+    <main>
+
+      <!-- Hero -->
+      <section class="hero">
+        <div class="eyebrow">Support &amp; guidance</div>
+        <h1>Resources &amp; Tips</h1>
+        <p>Trusted organizations and everyday ideas to help people living with a neurodegenerative disease, and the families who care for them.</p>
+        <div class="circle-lg"></div>
+        <div class="circle-sm"></div>
+      </section>
+
+      <div class="urgent" role="note">
+        <strong>In an emergency:</strong> call 911. If you or someone you care for is struggling with an emotional crisis, call or text 988 (Suicide &amp; Crisis Lifeline, US).
+      </div>
+
+      <!-- Organizations -->
+      <h2 class="section">Organizations &amp; support lines</h2>
+      <p class="section-sub">Reliable places to find education, community, and help.</p>
+
+      <div class="filters" role="group" aria-label="Filter resources by condition">
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" data-filter="alzheimers" aria-pressed="false">Alzheimer's / Dementia</button>
+        <button type="button" data-filter="parkinsons" aria-pressed="false">Parkinson's</button>
+        <button type="button" data-filter="als" aria-pressed="false">ALS</button>
+        <button type="button" data-filter="huntingtons" aria-pressed="false">Huntington's</button>
+        <button type="button" data-filter="general" aria-pressed="false">Caregivers &amp; General</button>
+      </div>
+
+      <div class="grid" id="resource-grid">
+
+        <article class="card" data-cond="alzheimers">
+          <span class="tag">Alzheimer's / Dementia</span>
+          <h3>Alzheimer's Association</h3>
+          <p>Education, local support groups, care consultation, and a free 24/7 helpline.</p>
+          <p class="phone">24/7 Helpline: 1-800-272-3900</p>
+          <a class="link" href="https://www.alz.org" target="_blank" rel="noopener noreferrer">Visit alz.org</a>
+        </article>
+
+        <article class="card" data-cond="alzheimers">
+          <span class="tag">Dementia</span>
+          <h3>Lewy Body Dementia Association</h3>
+          <p>Information and support for Lewy body dementia, including caregiver resources.</p>
+          <a class="link" href="https://www.lbda.org" target="_blank" rel="noopener noreferrer">Visit lbda.org</a>
+        </article>
+
+        <article class="card" data-cond="alzheimers">
+          <span class="tag">Dementia</span>
+          <h3>World Health Organization</h3>
+          <p>General information on dementia including facts, signs, self care, and human rights.</p>
+          <a class="link" href="https://www.who.int/news-room/fact-sheets/detail/dementia" target="_blank" rel="noopener noreferrer">Visit who.int</a>
+        </article>
+
+        <article class="card" data-cond="parkinsons">
+          <span class="tag">Parkinson's</span>
+          <h3>Parkinson's Foundation</h3>
+          <p>Helpline, exercise and wellness programs, and a directory of specialized care centers.</p>
+          <p class="phone">Helpline: 1-800-473-4636</p>
+          <a class="link" href="https://www.parkinson.org" target="_blank" rel="noopener noreferrer">Visit parkinson.org</a>
+        </article>
+
+        <article class="card" data-cond="als">
+          <span class="tag">ALS</span>
+          <h3>ALS Association</h3>
+          <p>Care services, equipment programs, a clinic locator, and community support.</p>
+          <a class="link" href="https://www.als.org" target="_blank" rel="noopener noreferrer">Visit als.org</a>
+        </article>
+
+        <article class="card" data-cond="huntingtons">
+          <span class="tag">Huntington's</span>
+          <h3>Huntington's Disease Society of America</h3>
+          <p>Centers of Excellence, social work support, and educational materials for families.</p>
+          <a class="link" href="https://hdsa.org" target="_blank" rel="noopener noreferrer">Visit hdsa.org</a>
+        </article>
+
+        <article class="card" data-cond="general">
+          <span class="tag">Caregivers</span>
+          <h3>Family Caregiver Alliance</h3>
+          <p>Fact sheets, online support groups, and guidance for caring for adults with chronic conditions.</p>
+          <a class="link" href="https://www.caregiver.org" target="_blank" rel="noopener noreferrer">Visit caregiver.org</a>
+        </article>
+
+        <article class="card" data-cond="general">
+          <span class="tag">Local services</span>
+          <h3>Eldercare Locator</h3>
+          <p>A U.S. government service that connects you to local aging and caregiver support.</p>
+          <p class="phone">1-800-677-1116</p>
+          <a class="link" href="https://eldercare.acl.gov" target="_blank" rel="noopener noreferrer">Visit eldercare.acl.gov</a>
+        </article>
+
+        <article class="card" data-cond="general">
+          <span class="tag">Research &amp; facts</span>
+          <h3>NIH: NINDS</h3>
+          <p>Plain-language overviews of neurological conditions, current research, and clinical trial information.</p>
+          <a class="link" href="https://www.ninds.nih.gov" target="_blank" rel="noopener noreferrer">Visit ninds.nih.gov</a>
+        </article>
+
+      </div>
+
+      <!-- Tips -->
+      <h2 class="section">Everyday tips</h2>
+      <p class="section-sub">Small changes that can make each day calmer and safer.</p>
+
+      <div class="tips">
+
+        <details open>
+          <summary>Communication</summary>
+          <ul>
+            <li>Use short sentences, ask one question at a time, and incorporate Yes/No questions. Offer simple choices, such as "tea or juice?"</li>
+            <li>Give extra time to respond. Avoid finishing their sentences.</li>
+            <li>Avoid arguing or correcting. Acknowledge the feeling behind what was said and use gentle language.</li>
+            <li>For severe speech changes, ask a care team about a speech-language pathologist.</li>
+          </ul>
+        </details>
+
+        <details>
+          <summary>Daily routines</summary>
+          <ul>
+            <li>Keep a predictable schedule for meals, medication, activity, and rest.</li>
+            <li>Plan demanding tasks for the person's best time of day. Try to incorporate these as appropriate to the severity of symptoms.</li>
+            <li>Break tasks into small steps.</li>
+            <li>Use pill organizers and phone alarms to track medications and appointments.</li>
+            <li>Allow for autonomous decision making when possible.</li>
+            <li>Keep flexibility in routine to accommodate for energy changes.</li>
+          </ul>
+        </details>
+
+        <details>
+          <summary>Home safety</summary>
+          <ul>
+            <li>Remove loose rugs, clutter, electrical cords, and tripping hazards. </li>
+            <li>Improve lighting in halls, stairs, and bathrooms. Consider installing a nightlight.</li>
+            <li>Install grab bars, a raised toilet seat, and a shower chair where balance is a concern.</li>
+            <li>Lock away medications, hazardous chemicals, and sharp tools if judgment is affected.</li>
+            <li>Consider stove auto-shutoff devices and door alarms if wandering is a risk.</li>
+            <li>In case of emergency, have an ID bracelet or similar identification for lost individuals.</li>
+          </ul>
+        </details>
+
+        <details>
+          <summary>Mealtimes &amp; nutrition</summary>
+          <ul>
+            <li>Offer smaller, more frequent meals if appetite or fatigue is an issue.</li>
+            <li>Keep record of coughing, choking, or weight loss. Consider consulting the care team.</li>
+            <li>Utilize adaptive utensils to make eating easier.</li>
+            <li>If applicable, use a favorite cup, plate, or utensil to encourage eating.</li>
+          </ul>
+        </details>
+
+        <details>
+          <summary>Caregiver well-being</summary>
+          <ul>
+            <li>Schedule regular breaks and ask for help early.</li>
+            <li>Join a support group, in person or online, to connect with others in similar situations.</li>
+            <li>Look into respite care, adult day programs, and in-home help.</li>
+            <li>Keep up with your own medical appointments, sleep, and friendships.</li>
+            <li>Watch for signs of burnout or depression, and talk to your own doctor if they appear.</li>
+            <li>Remember, you are only human. It is okay to make mistakes, ask for help, and seek support.</li>
+          </ul>
+        </details>
+
+        <details>
+          <summary>Planning ahead</summary>
+          <ul>
+            <li>Discuss wishes for care early, while the person can fully take part in decisions.</li>
+            <li>Consult an elder law or estate attorney about power of attorney, healthcare proxy, and advance directives. Develop an understanding of patient rights.</li>
+            <li>Keep one binder or folder with medication lists, diagnoses, contacts, and insurance details.</li>
+            <li>Ask the care team about palliative care. It supports quality of life at any stage.</li>
+          </ul>
+        </details>
+
+      </div>
+
+      <p class="disclaimer">
+        This page is for <strong>general information and support only</strong> and is not medical or legal advice. Always consult the person's healthcare team for guidance specific to their situation. Phone numbers and websites may change, so please verify them directly with each organization.
+      </p>
+    </main>
+  </div>
+
+  <script>
+    // Filter resource cards by condition
+    const buttons = document.querySelectorAll('.filters button');
+    const cards = document.querySelectorAll('#resource-grid .card');
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter;
+        buttons.forEach(b => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+        cards.forEach(card => {
+          card.hidden = !(filter === 'all' || card.dataset.cond === filter);
+        });
+      });
+    });
+  </script>
+</body>
+</html>
