@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Memora — My Memory Collection</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="shared.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Abhaya+Libre:wght@800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body { margin: 0; background: #F7F5F0; font-family: 'Inter', sans-serif; color: #26302B; }
+    .page { max-width: 1268px; margin: 0 auto; }
+    .content { padding: 48px 53px 96px; }
+
+    .eyebrow { color: #44695C; font-size: 14px; font-weight: 600; letter-spacing: 1.68px; }
+    h1 { margin: 12px 0 0; font-family: 'Abhaya Libre', serif; font-weight: 800; font-size: 60px; line-height: 64px; }
+    .subtitle { margin: 12px 0 0; color: #52635A; font-size: 22px; line-height: 34px; max-width: 700px; }
+    .back-link { margin-top: 24px; height: 52px; padding: 0 26px; border-radius: 9999px; outline: 2px #44695C solid; outline-offset: -2px; display: inline-flex; align-items: center; color: #355F50; font-size: 17px; font-weight: 600; text-decoration: none; }
+
+    /* Add-a-memory card (tan, same as the old builder card) */
+    .builder { margin-top: 40px; background: #DFC69A; border-radius: 32px; padding: 36px; box-sizing: border-box; display: grid; grid-template-columns: 1fr 1.2fr; gap: 36px; align-items: start; }
+    .builder h2 { margin: 0; font-family: 'Abhaya Libre', serif; font-weight: 800; font-size: 40px; line-height: 44px; }
+    .builder .lead { margin: 8px 0 20px; color: #493D2D; font-size: 17px; line-height: 26px; }
+
+    .picker { background: rgba(255,255,255,0.65); border: 2px dashed #B79A63; border-radius: 24px; aspect-ratio: 4 / 3; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; overflow: hidden; position: relative; padding: 16px; box-sizing: border-box; }
+    .picker img, .picker video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .picker .picker-text { color: #493D2D; font-size: 17px; line-height: 26px; }
+    .btn { height: 52px; padding: 0 28px; border: none; border-radius: 9999px; font-family: 'Inter', sans-serif; font-size: 17px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+    .btn-dark { background: #26302B; color: #F7F5F0; }
+    .btn-dark:hover { background: #18201C; }
+    .btn-green { background: #44695C; color: #fff; }
+    .btn-green:hover { background: #355F50; }
+    .btn-outline { background: #fff; color: #355F50; border: 2px solid #44695C; }
+    .btn:disabled { opacity: 0.6; cursor: wait; }
+    .picker-actions { margin-top: 14px; }
+
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 15px; font-weight: 600; margin-bottom: 6px; color: #26302B; }
+    .field .help { font-weight: 400; color: #5B4E36; }
+    .field input[type="text"], .field textarea { width: 100%; box-sizing: border-box; border: none; border-radius: 14px; background: rgba(255,255,255,0.9); font-family: 'Inter', sans-serif; font-size: 18px; color: #26302B; padding: 0 16px; height: 52px; outline: 2px solid transparent; }
+    .field textarea { height: 84px; padding: 12px 16px; resize: vertical; }
+    .field input:focus, .field textarea:focus { outline-color: #44695C; background: #fff; }
+    .wrong-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .form-actions { margin-top: 20px; display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+    .form-msg { margin-top: 14px; min-height: 22px; font-size: 16px; font-weight: 600; }
+    .form-msg.ok { color: #1F3A30; }
+    .form-msg.bad { color: #92400E; }
+
+    /* Collection */
+    .collection-head { margin-top: 56px; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+    .collection-head h2 { margin: 0; font-family: 'Abhaya Libre', serif; font-weight: 800; font-size: 44px; line-height: 48px; }
+    .collection-head p { margin: 6px 0 0; color: #52635A; font-size: 18px; }
+    .grid { margin-top: 24px; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; }
+    .mem-card { background: #fff; border: 1px solid #DFE5DE; border-radius: 24px; overflow: hidden; box-shadow: 0 4px 20px rgba(38,48,43,0.05); display: flex; flex-direction: column; }
+    .mem-card.fresh { outline: 3px solid #44695C; outline-offset: -3px; }
+    .mem-media { aspect-ratio: 4 / 3; background: #EFECE4; }
+    .mem-media img, .mem-media video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .mem-body { padding: 20px 22px 22px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .mem-q { font-size: 18px; font-weight: 600; line-height: 26px; }
+    .mem-a { color: #355F50; font-size: 16px; font-weight: 600; }
+    .mem-opts { color: #59675F; font-size: 14px; }
+    .mem-note { color: #52635A; font-size: 15px; line-height: 22px; font-style: italic; }
+    .mem-foot { margin-top: auto; padding-top: 12px; display: flex; justify-content: space-between; align-items: center; color: #6E7A73; font-size: 13px; }
+    .del-btn { background: none; border: 1.5px solid #D5DDD8; color: #92400E; border-radius: 9999px; padding: 6px 14px; font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 600; cursor: pointer; }
+    .del-btn:hover { background: #FFFBEB; border-color: #D97706; }
+    .empty { margin-top: 24px; background: #fff; border: 1px solid #DFE5DE; border-radius: 24px; padding: 48px 32px; text-align: center; }
+    .empty b { display: block; font-size: 20px; }
+    .empty span { display: block; margin-top: 6px; color: #59675F; font-size: 16px; }
+
+    @media (max-width: 900px) {
+      .content { padding: 32px 16px 64px; }
+      .builder { grid-template-columns: 1fr; padding: 24px 18px; }
+      .wrong-row { grid-template-columns: 1fr; }
+      h1 { font-size: 44px; line-height: 48px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation Bar (same on every page) -->
+  <header class="site-nav">
+    <a class="site-brand" href="index.html">Memora</a>
+    <div class="site-nav-actions">
+      <a class="site-nav-btn" href="index.html">← Home</a>
+      <button id="logout-btn" type="button" class="site-nav-btn">Log Out</button>
+    </div>
+  </header>
+
+  <div class="page">
+    <div class="content">
+      <div class="eyebrow">MEMORY JOGGING</div>
+      <h1>My Memory Collection</h1>
+      <p class="subtitle">Add photos from your camera roll with a question and its answer. Everything you save here is used in the Memory Game.</p>
+      <a class="back-link" href="memorygamemain.html">← Back to Memory Jogging</a>
+
+      <!-- Add a memory -->
+      <form class="builder" id="memory-form" autocomplete="off">
+        <div>
+          <div class="picker" id="picker">
+            <div class="picker-text" id="picker-text">No photo chosen yet.<br />Pick one from your device.</div>
+          </div>
+          <input type="file" id="media-input" accept="image/*,video/*" style="display:none;" />
+          <div class="picker-actions">
+            <button type="button" class="btn btn-dark" id="choose-btn">Choose Photo or Video</button>
+          </div>
+        </div>
+
+        <div>
+          <h2>Add a memory</h2>
+          <p class="lead">Fill in what you remember about this photo. You can remove a memory later if you need to.</p>
+
+          <div class="field">
+            <label for="question-input">Question</label>
+            <input type="text" id="question-input" maxlength="160" placeholder="e.g., Who is smiling in this photo?" required />
+          </div>
+          <div class="field">
+            <label for="answer-input">Correct answer</label>
+            <input type="text" id="answer-input" maxlength="80" placeholder="e.g., Grandma Rose" required />
+          </div>
+          <div class="field">
+            <label>Wrong choices <span class="help">(optional — up to 3 for the quiz to mix in)</span></label>
+            <div class="wrong-row">
+              <input type="text" class="wrong-input" maxlength="80" placeholder="e.g., Aunt Maria" />
+              <input type="text" class="wrong-input" maxlength="80" placeholder="e.g., Cousin Ben" />
+              <input type="text" class="wrong-input" maxlength="80" placeholder="e.g., Neighbor Jo" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="note-input">A short note <span class="help">(optional — shown after you answer)</span></label>
+            <textarea id="note-input" maxlength="300" placeholder="e.g., We visited Lake Tahoe every July."></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-green" id="save-btn">+ Save to Collection</button>
+          </div>
+          <div class="form-msg" id="form-msg" role="status" aria-live="polite"></div>
+        </div>
+      </form>
+
+      <!-- Collection -->
+      <div class="collection-head">
+        <div>
+          <h2>My Saved Memories</h2>
+          <p id="count-text">Loading your collection…</p>
+        </div>
+        <a class="btn btn-outline" href="memorygame.html">Play Memory Game →</a>
+      </div>
+      <div id="collection"></div>
+    </div>
+  </div>
+
+  <script src="supabase.js"></script>
+  <script>
+    const SUPABASE_URL = 'https://' + 'wmdtjluxbobbpriiuctv.supabase.co';
+    const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_bO577SIYEYbfl5FRXAfLvA_e2Bvu7wd';
+    window.supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+  </script>
+  <script src="memories-data.js"></script>
+  <script>
+    const esc = Memora.esc;
+    const fileInput = document.getElementById('media-input');
+    const picker = document.getElementById('picker');
+    const msg = document.getElementById('form-msg');
+    const saveBtn = document.getElementById('save-btn');
+    const collectionEl = document.getElementById('collection');
+    const countEl = document.getElementById('count-text');
+    let chosenFile = null;
+    let previewUrl = null;
+    let memories = [];
+    let freshId = null;
+
+    function say(text, kind) { msg.textContent = text; msg.className = 'form-msg ' + (kind || ''); }
+
+    // ---- Photo picker with live preview ----
+    document.getElementById('choose-btn').addEventListener('click', () => fileInput.click());
+    picker.addEventListener('click', () => fileInput.click());
+    fileInput.addEventListener('change', () => {
+      const f = fileInput.files[0];
+      if (!f) return;
+      if (f.size > 50 * 1024 * 1024) { say('That file is over 50 MB. Please choose a smaller one.', 'bad'); fileInput.value = ''; return; }
+      chosenFile = f;
+      if (previewUrl) URL.revokeObjectURL(previewUrl);
+      previewUrl = URL.createObjectURL(f);
+      picker.innerHTML = f.type.startsWith('video/')
+        ? '<video src="' + previewUrl + '" controls muted></video>'
+        : '<img src="' + previewUrl + '" alt="Chosen photo preview" />';
+      say('');
+    });
+
+    function resetForm() {
+      document.getElementById('memory-form').reset();
+      chosenFile = null;
+      if (previewUrl) { URL.revokeObjectURL(previewUrl); previewUrl = null; }
+      picker.innerHTML = '<div class="picker-text" id="picker-text">No photo chosen yet.<br />Pick one from your device.</div>';
+    }
+
+    // ---- Save ----
+    document.getElementById('memory-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const question = document.getElementById('question-input').value.trim();
+      const answer = document.getElementById('answer-input').value.trim();
+      const note = document.getElementById('note-input').value.trim();
+      const wrong = Array.from(document.querySelectorAll('.wrong-input')).map((i) => i.value.trim());
+
+      if (!chosenFile) { say('Please choose a photo or video first.', 'bad'); return; }
+      if (!question || !answer) { say('Please fill in both the question and the correct answer.', 'bad'); return; }
+
+      saveBtn.disabled = true;
+      saveBtn.textContent = 'Saving…';
+      say('Saving your memory…');
+      try {
+        const mem = await Memora.addMemory({ file: chosenFile, question, answer, wrong, note });
+        memories.unshift(mem);
+        freshId = mem.id;
+        resetForm();
+        render();
+        say('Saved! Your memory is now in the collection below.', 'ok');
+        const card = collectionEl.querySelector('.mem-card.fresh');
+        if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } catch (err) {
+        say('Could not save: ' + (err.message || err), 'bad');
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.textContent = '+ Save to Collection';
+      }
+    });
+
+    // ---- Collection ----
+    function render() {
+      const n = memories.length;
+      countEl.textContent = n === 0 ? 'Nothing saved yet.' : n + (n === 1 ? ' memory saved' : ' memories saved');
+      if (n === 0) {
+        collectionEl.innerHTML = '<div class="empty"><b>Your collection is ready for its first memory.</b><span>Choose a photo above and fill in the details.</span></div>';
+        return;
+      }
+      collectionEl.innerHTML = '<div class="grid">' + memories.map((m) => {
+        const media = m.media_type === 'video'
+          ? '<video src="' + esc(m.url) + '" controls></video>'
+          : '<img src="' + esc(m.url) + '" alt="' + esc(m.question) + '" />';
+        const opts = (m.wrong_options || []).length ? '<div class="mem-opts">Other choices: ' + esc(m.wrong_options.join(', ')) + '</div>' : '';
+        const note = m.note ? '<div class="mem-note">“' + esc(m.note) + '”</div>' : '';
+        return '<article class="mem-card' + (m.id === freshId ? ' fresh' : '') + '">' +
+          '<div class="mem-media">' + media + '</div>' +
+          '<div class="mem-body">' +
+            '<div class="mem-q">' + esc(m.question) + '</div>' +
+            '<div class="mem-a">Answer: ' + esc(m.answer) + '</div>' + opts + note +
+            '<div class="mem-foot"><span>Added ' + esc(new Date(m.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })) + '</span>' +
+            '<button type="button" class="del-btn" data-id="' + esc(m.id) + '">Remove</button></div>' +
+          '</div></article>';
+      }).join('') + '</div>';
+    }
+
+    collectionEl.addEventListener('click', async (e) => {
+      const btn = e.target.closest('.del-btn');
+      if (!btn) return;
+      const mem = memories.find((m) => m.id === btn.dataset.id);
+      if (!mem || !confirm('Remove this memory from your collection?')) return;
+      btn.disabled = true;
+      try {
+        await Memora.deleteMemory(mem);
+        memories = memories.filter((m) => m.id !== mem.id);
+        render();
+      } catch (err) {
+        btn.disabled = false;
+        say('Could not remove it: ' + (err.message || err), 'bad');
+      }
+    });
+
+    (async function init() {
+      Memora.wireLogout();
+      const user = await Memora.requireUser();
+      if (!user) return;
+      try {
+        memories = await Memora.listMemories();
+        render();
+      } catch (err) {
+        countEl.textContent = '';
+        collectionEl.innerHTML = '<div class="empty"><b>We could not load your collection.</b><span>' + esc(err.message || err) + '</span></div>';
+      }
+    })();
+  </script>
+</body>
+</html>

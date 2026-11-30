@@ -46,6 +46,28 @@
     .footnote { margin: 16px 0 0; font-size: 13px; color: #59675F; }
     .error { margin-top: 16px; color: #A0443B; font-size: 14px; min-height: 18px; }
 
+    /* Memory game results (sits under the mood calendar) */
+    .play-link { height: 44px; padding: 0 22px; border-radius: 9999px; background: #44695C; color: #fff; font-size: 15px; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; }
+    .play-link:hover { background: #355F50; }
+    .stats { margin-top: 28px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .stat { background: #DCE9DF; border-radius: 18px; padding: 18px 20px; }
+    .stat-num { font-family: 'Abhaya Libre', serif; font-weight: 800; font-size: 40px; line-height: 44px; color: #26302B; }
+    .stat-label { margin-top: 2px; color: #42524A; font-size: 14px; font-weight: 500; }
+    .game-list { list-style: none; margin: 24px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+    .game-row { display: grid; grid-template-columns: 1.3fr 1.5fr 0.9fr; align-items: center; gap: 20px; padding: 14px 18px; border: 1px solid #EDEFEA; background: #FAFAF8; border-radius: 14px; }
+    .game-when { font-size: 15px; font-weight: 500; color: #26302B; }
+    .game-bar { height: 12px; background: #E9EDE7; border-radius: 9999px; overflow: hidden; }
+    .game-bar span { display: block; height: 100%; border-radius: 9999px; min-width: 4px; }
+    .game-bar .good { background: #44695C; }
+    .game-bar .ok { background: #C89F5D; }
+    .game-bar .soft { background: #DFC69A; }
+    .game-score { text-align: right; }
+    .game-score b { display: block; font-size: 16px; }
+    .game-score span { font-size: 13px; color: #59675F; }
+    .game-empty { margin-top: 24px; padding: 36px 20px; text-align: center; border: 1px dashed #B5C4BC; border-radius: 18px; background: rgba(255,255,255,0.45); }
+    .game-empty b { display: block; font-size: 18px; }
+    .game-empty span { display: block; margin-top: 6px; color: #59675F; font-size: 15px; }
+
     @media (max-width: 700px) {
       .content { padding: 32px 16px 64px; }
       .card { padding: 20px 12px; }
@@ -53,6 +75,9 @@
       .cell svg { width: 22px; height: 22px; }
       .grid, .weekdays { gap: 4px; }
       h1 { font-size: 44px; }
+      .stats { grid-template-columns: 1fr; }
+      .game-row { grid-template-columns: 1fr; gap: 8px; }
+      .game-score { text-align: left; }
     }
   </style>
 </head>
@@ -99,6 +124,20 @@
         <p class="footnote">A new selection replaces today's mood. Days without a check-in stay empty.</p>
         <div class="error" id="calendar-error"></div>
       </section>
+
+      <!-- Memory game results -->
+      <section class="card" id="game-results-card">
+        <div class="card-head">
+          <div>
+            <h2>Memory game results</h2>
+            <p>Every time you finish the game, your score is saved here with the date and time.</p>
+          </div>
+          <a class="play-link" href="memorygame.html">Play the game →</a>
+        </div>
+        <div class="stats" id="game-stats"></div>
+        <div id="game-results-list"></div>
+        <div class="error" id="game-results-error"></div>
+      </section>
     </div>
   </div>
 
@@ -111,5 +150,7 @@
   <script src="script.js"></script>
   <script src="mood.js"></script>
   <script src="progress.js"></script>
+  <script src="memories-data.js"></script>
+  <script src="memory-results.js"></script>
 </body>
 </html>
