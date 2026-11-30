@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Memora — Log In</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Abhaya+Libre:wght@800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="shared.css" />
+  <style>
+    :root {
+      --bg-page: #f8f7f3;
+      --header-green: #527967;
+      --card-sage: #dce8e0;
+      --card-sage-box: #eef4f0;
+      --btn-green: #4c6c5d;
+      --btn-green-hover: #3d584b;
+      --text-dark: #1d2822;
+      --text-muted: #525f58;
+      --border-light: #d6dbd8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-dark);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Navigation Bar */
+    header {
+      background-color: var(--header-green);
+      padding: 18px 40px;
+    }
+
+    .brand {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    /* Main Split Container */
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 24px;
+    }
+
+    .auth-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      max-width: 960px;
+      width: 100%;
+    }
+
+    /* Left Info Panel */
+    .info-panel {
+      background-color: var(--card-sage);
+      border-radius: 20px;
+      padding: 48px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .eyebrow {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .info-panel h1 {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 2.5rem;
+      line-height: 1.15;
+      color: var(--text-dark);
+      margin-bottom: 18px;
+    }
+
+    .info-panel .subtitle {
+      font-size: 1.05rem;
+      line-height: 1.6;
+      color: var(--text-muted);
+      max-width: 340px;
+    }
+
+    .status-box {
+      background-color: var(--card-sage-box);
+      border-radius: 12px;
+      padding: 20px 22px;
+      margin-top: 48px;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: var(--text-muted);
+    }
+
+    .status-box strong {
+      display: block;
+      color: var(--text-dark);
+      margin-bottom: 4px;
+    }
+
+    /* Right Form Card */
+    .form-card {
+      background-color: #ffffff;
+      border-radius: 20px;
+      padding: 48px 40px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--text-dark);
+    }
+
+    input {
+      width: 100%;
+      padding: 13px 16px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input:focus {
+      border-color: var(--header-green);
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 15px;
+      margin-top: 8px;
+      background-color: var(--btn-green);
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 600;
+      font-family: inherit;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(76, 108, 93, 0.25);
+      transition: background-color 0.2s, transform 0.1s;
+    }
+
+    .btn-submit:hover {
+      background-color: var(--btn-green-hover);
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .feedback-message {
+      margin-top: 14px;
+      font-size: 0.9rem;
+      text-align: center;
+      min-height: 20px;
+    }
+
+    .feedback-message.error {
+      color: #c0392b;
+    }
+
+    .feedback-message.success {
+      color: #2e7d32;
+    }
+
+    .switch-auth {
+      margin-top: 24px;
+      text-align: center;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .switch-auth a {
+      color: var(--text-dark);
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    @media (max-width: 768px) {
+      .auth-wrapper {
+        grid-template-columns: 1fr;
+      }
+      header {
+        padding: 16px 24px;
+      }
+      .info-panel, .form-card {
+        padding: 32px 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="login.html" class="brand">Memora</a>
+  </header>
+
+  <main>
+    <div class="auth-wrapper">
+      <!-- Left Sage Card -->
+      <section class="info-panel">
+        <div>
+          <p class="eyebrow">Get Started</p>
+          <h1>Create your Memora account</h1>
+          <p class="subtitle">
+            Sign up to start your daily check-ins and build your personal memory gallery.
+          </p>
+        </div>
+        <div class="status-box">
+          <strong>Supabase Connected</strong>
+          Enter your email and choose a password to register, or click <strong>Log in</strong> to access an existing account.
+        </div>
+      </section>
+
+      <!-- Right White Form Card -->
+      <section class="form-card">
+        <form id="signup-form">
+          <div class="form-group">
+            <label for="email">Email address</label>
+            <input type="email" id="email" placeholder="you@example.com" required />
+          </div>
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="Create a password (min. 6 characters)" minlength="6" required />
+          </div>
+
+          <div class="form-group">
+            <label for="confirm-password">Confirm password</label>
+            <input type="password" id="confirm-password" placeholder="Re-enter your password" minlength="6" required />
+          </div>
+
+          <button type="submit" id="submit-btn" class="btn-submit">Create Account</button>
+
+          <p id="feedback" class="feedback-message"></p>
+        </form>
+        <p class="switch-auth">
+          Already have an account? <a href="login.html">Log in</a>
+        </p>
+      </section>
+    </div>
+  </main>
+
+    <script>
+    const cdnScript = document.createElement('script');
+    cdnScript.src = 'https://cdn.jsdelivr.' + 'net/npm/@supabase/supabase-js@2';
+
+    cdnScript.onload = () => {
+      // 2. Connect to your exact Supabase project (split string prevents shortening)
+      const SUPABASE_URL = 'https://' + 'wmdtjluxbobbpriiuctv' + '.supabase.co';
+      const SUPABASE_ANON_KEY = 'sb_publishable_bO577SIYEYbfl5FRXAfLvA_e2Bvu7wd';
+      const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+      const signupForm = document.getElementById('signup-form');
+      const emailInput = document.getElementById('email');
+      const passwordInput = document.getElementById('password');
+      const confirmPasswordInput = document.getElementById('confirm-password');
+      const submitBtn = document.getElementById('submit-btn');
+      const feedbackEl = document.getElementById('feedback');
+
+      signupForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        feedbackEl.textContent = '';
+        feedbackEl.className = 'feedback-message';
+
+        const email = emailInput.value.trim();
+        const password = passwordInput.value;
+        const confirmPassword = confirmPasswordInput.value;
+
+        if (password !== confirmPassword) {
+          feedbackEl.textContent = 'Passwords do not match.';
+          feedbackEl.classList.add('error');
+          return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Creating account...';
+
+        const { data, error } = await supabaseClient.auth.signUp({
+          email: email,
+          password: password,
+        });
+
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Create Account';
+
+        if (error) {
+          feedbackEl.textContent = error.message;
+          feedbackEl.classList.add('error');
+        } else if (data.session) {
+          feedbackEl.textContent = 'Account created! Redirecting...';
+          feedbackEl.classList.add('success');
+          setTimeout(() => {
+            window.location.href = 'login.html';
+          }, 1000);
+        } else {
+          feedbackEl.textContent = 'Account created! Please check your email to confirm your address.';
+          feedbackEl.classList.add('success');
+          signupForm.reset();
+        }
+      });
+    };
+
+    document.head.appendChild(cdnScript);
+  </script>
+</body>
+</html>
