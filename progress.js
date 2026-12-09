@@ -1,11 +1,4 @@
 // progress.js — draws the mood calendar on progress.html. Needs mood.js loaded first.
-//
-// How it works:
-//  1. The grid is built from the real date (new Date()) — month length, which weekday the
-//     1st falls on, and which cell is "today" are all calculated, nothing is hard-coded.
-//  2. The grid is drawn immediately, then moods are fetched from Supabase and the faces are added.
-//  3. It redraws itself when the day changes (midnight) and when you come back to the tab,
-//     so a mood picked on Home shows up here and "Today" always moves to the right cell.
 
 (function initCalendar() {
   const grid = document.getElementById('calendar-grid');
@@ -18,15 +11,15 @@
   const chipEl = document.getElementById('today-chip');
 
   let viewYear = new Date().getFullYear();
-  let viewMonth = new Date().getMonth(); // 0 = January ... 11 = December
-  let renderToken = 0;                   // ignores late responses if you click months quickly
+  let viewMonth = new Date().getMonth(); 
+  let renderToken = 0;                   
 
   legendEl.innerHTML = Object.keys(MOODS).map((m) =>
     `<span>${moodFaceSVG(m, 18)}${MOODS[m].label}</span>`
   ).join('');
 
   function render() {
-    const now = new Date();               // read fresh every time so "today" is never stale
+    const now = new Date();
     const todayKey = localDateKey(now);
     const token = ++renderToken;
 
@@ -34,10 +27,10 @@
 
     const first = new Date(viewYear, viewMonth, 1);
     const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
-    const leading = first.getDay();                                  // 0 = Sunday
-    const totalCells = Math.ceil((leading + daysInMonth) / 7) * 7;   // full weeks only
+    const leading = first.getDay();                                  
+    const totalCells = Math.ceil((leading + daysInMonth) / 7) * 7;   
 
-    const gridStart = new Date(viewYear, viewMonth, 1 - leading);    // Sunday on/before the 1st
+    const gridStart = new Date(viewYear, viewMonth, 1 - leading);    
     const gridEnd = new Date(viewYear, viewMonth, 1 - leading + totalCells - 1);
 
     titleEl.textContent = first.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
@@ -47,7 +40,7 @@
       : '';
     errorEl.textContent = '';
 
-    // Step 1: draw the empty calendar right away
+    // Draw the empty calendar right away
     let html = '';
     for (let i = 0; i < totalCells; i++) {
       const d = new Date(gridStart.getFullYear(), gridStart.getMonth(), gridStart.getDate() + i);
@@ -66,9 +59,9 @@
     }
     grid.innerHTML = html;
 
-    // Step 2: fetch saved moods and drop a face into each matching day
+    // Grab saved moods and have each face show in each day
     fetchMoods(localDateKey(gridStart), localDateKey(gridEnd)).then(({ map, error }) => {
-      if (token !== renderToken) return; // a newer render replaced this one
+      if (token !== renderToken) return; 
       if (error) {
         errorEl.textContent = 'Could not load your moods: ' + error.message;
         return;
@@ -91,7 +84,6 @@
     render();
   });
 
-  // Coming back to this tab (e.g. after picking a mood on Home) refreshes the faces
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible') render();
   });

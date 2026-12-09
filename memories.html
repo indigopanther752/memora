@@ -48,7 +48,6 @@
     .form-msg.ok { color: #1F3A30; }
     .form-msg.bad { color: #92400E; }
 
-    /* Collection */
     .collection-head { margin-top: 56px; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
     .collection-head h2 { margin: 0; font-family: 'Abhaya Libre', serif; font-weight: 800; font-size: 44px; line-height: 48px; }
     .collection-head p { margin: 6px 0 0; color: #52635A; font-size: 18px; }
@@ -78,7 +77,7 @@
   </style>
 </head>
 <body>
-  <!-- Navigation Bar (same on every page) -->
+  <!-- Navigation Bar -->
   <header class="site-nav">
     <a class="site-brand" href="index.html">Memora</a>
     <div class="site-nav-actions">
@@ -138,7 +137,6 @@
         </div>
       </form>
 
-      <!-- Collection -->
       <div class="collection-head">
         <div>
           <h2>My Saved Memories</h2>
@@ -172,7 +170,7 @@
 
     function say(text, kind) { msg.textContent = text; msg.className = 'form-msg ' + (kind || ''); }
 
-    // ---- Photo picker with live preview ----
+    // ---- Photo picker with preview ----
     document.getElementById('choose-btn').addEventListener('click', () => fileInput.click());
     picker.addEventListener('click', () => fileInput.click());
     fileInput.addEventListener('change', () => {
