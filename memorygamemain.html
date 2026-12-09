@@ -14,7 +14,7 @@
 
   <div style="width: 1268px; min-height: 100vh; background: #F7F5F0; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: flex;">
 
-    <!-- Navigation Bar (same on every page) -->
+    <!-- Navigation Bar -->
     <header class="site-nav bleed">
       <a class="site-brand" href="index.html">Memora</a>
       <div class="site-nav-actions">
@@ -23,11 +23,10 @@
       </div>
     </header>
 
-    <!-- Main Page Container -->
+    <!-- Main Page -->
     <div style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: center; display: flex;">
       <div style="width: 1216px; padding-bottom: 96px; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: flex;">
         
-        <!-- 1. Hero Section -->
         <div style="align-self: stretch; padding-top: 64px; padding-bottom: 64px; justify-content: space-between; align-items: center; display: flex; gap: 40px;">
           <div style="flex: 1; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: flex;">
             <div style="color: #44695C; font-size: 14px; font-family: 'Inter', sans-serif; font-weight: 600; line-height: 20px; letter-spacing: 1.68px;">MEMORY JOGGING</div>
@@ -39,20 +38,17 @@
             </a>
           </div>
 
-          <!-- Hero Photo (Framed photos on fabric) -->
           <div style="width: 544px; height: 384px; box-shadow: 0px 4px 6px -4px rgba(0, 0, 0, 0.10), 0px 10px 15px -3px rgba(0, 0, 0, 0.10); overflow: hidden; border-radius: 32px; flex-shrink: 0;">
             <img src="assets/memorygameframe.svg" alt="Framed family memories" style="width: 100%; height: 100%; object-fit: cover; display: block;" />
           </div>
         </div>
 
-        <!-- 2. Two Action Cards Side by Side -->
         <div style="align-self: stretch; display: flex; gap: 32px; align-items: stretch;">
           
           <!-- Left Card: Add My Memories -->
           <div style="flex: 1; min-height: 496px; padding: 36px; background: #DFC69A; border-radius: 32px; flex-direction: column; justify-content: space-between; align-items: flex-start; display: flex; box-sizing: border-box;">
             <div>
 
-                <!-- White Rounded Icon Box -->
               <div style="width: 80px; height: 80px; background: rgba(255, 255, 255, 0.65); border-radius: 24px; justify-content: center; align-items: center; display: flex;">
                 <img src="assets/fileicon.svg" alt="" style="width: 44px; height: 44px;" />
               </div>
@@ -60,7 +56,6 @@
               <div style="padding-top: 16px; color: #493D2D; font-size: 20px; font-family: 'Inter', sans-serif; font-weight: 400; line-height: 32.5px;">Upload photos from your device and add a question and answer for each one. They all live together in your collection.</div>
             </div>
 
-            <!-- Kept (hidden) so nothing in script.js that looks for these inputs breaks -->
             <input type="file" id="memory-input" accept="image/*,video/*" multiple style="display: none;" />
             <input type="file" id="photo-input" accept="image/*" multiple style="display: none;" />
             <input type="file" id="video-input" accept="video/*" multiple style="display: none;" />
@@ -90,7 +85,7 @@
 
           </div>
 
-        <!-- 3. "My Saved Memories" Gallery Section -->
+        <!-- 3. "My Saved Memories" Section -->
         <div style="align-self: stretch; margin-top: 64px; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: flex;">
           <div style="align-self: stretch; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px;">
             <div>
@@ -121,7 +116,7 @@
   <script src="memories-data.js"></script>
 
   <script>
-    // Fill the gallery with the memories saved in Supabase (thumbnails only; full details are on the collection page)
+    // Fill the gallery with the memories saved in Supabase
     (async function loadGallery() {
       const gallery = document.getElementById('memories-gallery');
       try {

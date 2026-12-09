@@ -36,7 +36,6 @@
 
     .page { max-width: 1268px; margin: 0 auto; padding: 40px 16px 0; }
 
-    /* Header bar (matches main page) */
     .topbar {
       min-height: 96px;
       padding: 16px 53px;
@@ -77,7 +76,6 @@
 
     main { max-width: 1162px; margin: 0 auto; padding-bottom: 96px; }
 
-    /* Hero */
     .hero {
       margin-top: 64px;
       min-height: 280px;
@@ -122,7 +120,6 @@
       background: rgba(255, 255, 255, 0.55); border-radius: 9999px;
     }
 
-    /* Emergency note */
     .urgent {
       margin-top: 28px;
       padding: 20px 28px;
@@ -141,7 +138,6 @@
     }
     .section-sub { margin: 6px 0 0; color: var(--muted); font-size: 16px; }
 
-    /* Filters */
     .filters { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0; }
     .filters button {
       min-height: 44px;
@@ -161,7 +157,6 @@
       border-color: var(--dark);
     }
 
-    /* Resource cards */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
@@ -212,7 +207,6 @@
     }
     .card a.link:hover { background: #3a4a41; }
 
-    /* Tips */
     .tips { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 28px; margin-top: 20px; align-items: start; }
     details {
       padding: 22px 28px;
@@ -251,7 +245,7 @@
 <body>
   <div class="page">
 
-    <!-- Header bar -->
+    <!-- Navigation bar -->
     <header class="topbar">
       <a class="brand" href="index.html">Memora</a>
       <nav class="nav" aria-label="Main">
@@ -262,7 +256,6 @@
 
     <main>
 
-      <!-- Hero -->
       <section class="hero">
         <div class="eyebrow">Support &amp; guidance</div>
         <h1>Resources &amp; Tips</h1>
@@ -272,7 +265,7 @@
       </section>
 
       <div class="urgent" role="note">
-        <strong>In an emergency:</strong> call 911. If you or someone you care for is struggling with an emotional crisis, call or text 988 (Suicide &amp; Crisis Lifeline, US).
+        <strong>In an emergency:</strong> Call 911. If you or someone you care for is struggling with an emotional crisis, call or text 988 (Suicide &amp; Crisis Lifeline, US).
       </div>
 
       <!-- Organizations -->
@@ -439,7 +432,6 @@
   </div>
 
   <script>
-    // Filter resource cards by condition
     const buttons = document.querySelectorAll('.filters button');
     const cards = document.querySelectorAll('#resource-grid .card');
 

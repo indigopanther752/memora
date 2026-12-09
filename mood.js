@@ -1,5 +1,4 @@
 // mood.js — mood helpers shared by index.html (check-in) and progress.html (calendar).
-// Load AFTER supabase.js, the client setup script, and script.js.
 
 const MOODS = {
   awful: { label: 'Awful', color: '#E6A9A4' },
@@ -9,7 +8,7 @@ const MOODS = {
   great: { label: 'Great', color: '#EBCB6B' },
 };
 
-// Local-time date key like "2026-11-20" (toISOString would use UTC and can be off by a day)
+// Local-time date key like "2026-11-20"
 function localDateKey(d = new Date()) {
   const y = d.getFullYear();
   const m = String(d.getMonth() + 1).padStart(2, '0');
@@ -42,7 +41,7 @@ async function fetchMoods(startKey, endKey) {
   return { map, error };
 }
 
-// Small round face used in the calendar + legend (drawn in code, no extra files needed)
+// Small round face used in the calendar + legend
 function moodFaceSVG(mood, size = 28) {
   const color = (MOODS[mood] || MOODS.okay).color;
   const ink = '#4A4A45';
@@ -64,7 +63,7 @@ function moodFaceSVG(mood, size = 28) {
   const buttons = document.querySelectorAll('.mood-btn');
   if (!buttons.length) return; // not on the home page
 
-  // Highlight style for the chosen face (!important so it beats the inline button styles)
+  // Highlight style for the chosen face
   const style = document.createElement('style');
   style.textContent = `
     .mood-btn { border-radius: 16px !important; transition: background .15s, box-shadow .15s; }
@@ -95,7 +94,7 @@ function moodFaceSVG(mood, size = 28) {
       const mood = btn.dataset.mood;
       if (!MOODS[mood]) return;
 
-      showSelected(mood); // instant feedback
+      showSelected(mood);
       if (subEl) subEl.textContent = 'Saving…';
 
       const { error } = await saveMood(mood, todayKey);
@@ -105,7 +104,7 @@ function moodFaceSVG(mood, size = 28) {
         buttons.forEach((b) => b.classList.remove('selected'));
         return;
       }
-      showSelected(mood); // runs after script.js's older click handler, so this text wins
+      showSelected(mood);
     });
   });
 })();

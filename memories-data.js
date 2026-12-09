@@ -114,7 +114,7 @@
     }).select().single();
 
     if (error) {
-      await db().storage.from(BUCKET).remove([path]); // don't leave an orphan file behind
+      await db().storage.from(BUCKET).remove([path]);
       throw error;
     }
     await signUrls([data]);

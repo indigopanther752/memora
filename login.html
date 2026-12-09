@@ -14,18 +14,17 @@
 
   <div style="width: 1268px; min-height: 100vh; background: #F7F5F0; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: flex;">
 
-    <!-- Navigation Bar (same on every page) -->
+    <!-- Navigation Bar -->
     <header class="site-nav bleed">
       <a class="site-brand" href="index.html">Memora</a>
       <div class="site-nav-actions">
       </div>
     </header>
 
-    <!-- Two-Column Login Layout (Welcome Panel + White Login Card) -->
+    <!-- Welcome Panel + White Login Card -->
     <div style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: center; display: flex;">
       <div style="width: 1120px; padding-top: 48px; padding-bottom: 48px; display: flex; gap: 36px; align-items: stretch; justify-content: space-between;">
         
-        <!-- Left Soft-Green Welcome Card -->
          <div style="flex: 1; padding: 48px; background: #DCE9DF; border-radius: 32px; flex-direction: column; justify-content: space-between; align-items: flex-start; display: flex; box-sizing: border-box;">
           <div>
             <div style="color: #44695C; font-size: 14px; font-family: 'Inter', sans-serif; font-weight: 600; line-height: 20px; letter-spacing: 1.68px;">WELCOME BACK</div>
@@ -34,17 +33,15 @@
           </div>
 
           <div style="align-self: stretch; margin-top: 32px; padding: 20px; background: rgba(255, 255, 255, 0.65); border-radius: 16px; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: flex;">
-            <div style="color: #26302B; font-size: 16px; font-family: 'Inter', sans-serif; font-weight: 700; line-height: 26px;">Supabase Connected</div>
             <div style="color: #44534B; font-size: 16px; font-family: 'Inter', sans-serif; font-weight: 400; line-height: 26px;">Enter your email and password to sign in, or click <strong>Create an account</strong> below to register a new account.</div>
           </div>
         </div>
 
-        <!-- Right White Login Form Card -->
         <div style="flex: 1; padding: 40px; background: white; box-shadow: 0px 18px 50px rgba(52, 68, 58, 0.09); border-radius: 32px; outline: 1px #DFE5DE solid; outline-offset: -1px; flex-direction: column; justify-content: space-between; align-items: stretch; display: flex; box-sizing: border-box;">
           
           <form id="auth-form" style="display: flex; flex-direction: column; width: 100%;">
             
-            <!-- Email Field -->
+            <!-- Email -->
             <label for="email" style="color: #26302B; font-size: 18px; font-family: 'Inter', sans-serif; font-weight: 600; line-height: 28px; margin-bottom: 8px;">Email address</label>
             <input 
               type="email" 
@@ -54,7 +51,7 @@
               style="width: 100%; height: 56px; padding: 0 16px; background: white; border-radius: 12px; border: 1px solid #AEBBB3; font-size: 16px; font-family: 'Inter', sans-serif; color: #26302B; box-sizing: border-box;" 
             />
 
-            <!-- Password Field -->
+            <!-- Password -->
             <label for="password" style="color: #26302B; font-size: 18px; font-family: 'Inter', sans-serif; font-weight: 600; line-height: 28px; margin-top: 20px; margin-bottom: 8px;">Password</label>
             <input 
               type="password" 
@@ -77,7 +74,7 @@
               Log In
             </button>
 
-            <!-- Status / Error Message Area -->
+            <!-- Error Message Area -->
             <p id="message" style="margin-top: 16px; text-align: center; font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 500; color: #355F50; min-height: 22px;"></p>
 
           </form>
@@ -93,7 +90,6 @@
           </a>
           </div>
 
-  <!-- Supabase & Auth Scripts -->
   <script src="supabase.js"></script>
   <script>
     const SUPABASE_URL = 'https://' + 'wmdtjluxbobbpriiuctv.supabase.co';

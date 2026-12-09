@@ -1,12 +1,9 @@
 /* shared.css — one nav bar + one font setup for every Memora page.
-   Link it AFTER styles.css:  <link rel="stylesheet" href="shared.css" />  */
 
 /* ---------- Fonts ---------- */
-/* Small writing = Inter (sans-serif). Headings use 'Abhaya Libre' (serif) where set inline. */
 body {
   font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
 }
-/* Buttons and form fields don't inherit the page font by default — make them match */
 button, input, select, textarea {
   font-family: inherit;
 }
@@ -25,7 +22,6 @@ button, input, select, textarea {
   z-index: 10;
 }
 
-/* Use "bleed" when the bar sits inside a centered, fixed-width wrapper (login + memories pages) */
 .site-nav.bleed {
   width: 100vw;
   margin-left: calc(50% - 50vw);
