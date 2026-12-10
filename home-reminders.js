@@ -38,16 +38,19 @@ async function loadHomepageReminders() {
             return;
         }
 
-        // Retrieve events for the next 7 days
+        // Retrieve events happening today
         const now = new Date();
 
-        const timeMin = now.toISOString();
+        // Start of today
+        const today = new Date(now);
+        today.setHours(0, 0, 0, 0);
 
-        const nextWeek = new Date(
-            now.getTime() + 7 * 24 * 60 * 60 * 1000
-        );
+        // Start of tomorrow
+        const tomorrow = new Date(today);
+        tomorrow.setDate(tomorrow.getDate() + 1);
 
-        const timeMax = nextWeek.toISOString();
+        const timeMin = today.toISOString();
+        const timeMax = tomorrow.toISOString();
 
         // Construct Google Calendar Edge Function URL
         const calendarUrl =
@@ -129,22 +132,37 @@ function displayHomepageReminders(events) {
 
     remindersList.innerHTML = '';
 
-    // Remove cancelled events
-    const upcomingEvents = events.filter(event =>
-        event.status !== 'cancelled'
-    );
+    // Display only today's events and remove cancelled events
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
 
-    if (upcomingEvents.length === 0) {
+    const tomorrow = new Date(today);
+    tomorrow.setDate(tomorrow.getDate() + 1);
+
+    const todaysEvents = events.filter(event => {
+
+        if (event.status === 'cancelled' || !event.start) {
+            return false;
+        }
+
+        const eventDate = event.start.dateTime
+            ? new Date(event.start.dateTime)
+            : new Date(`${event.start.date}T00:00:00`);
+
+        return eventDate >= today && eventDate < tomorrow;
+    });
+
+    if (todaysEvents.length === 0) {
 
         showReminderMessage(
-            'You have no upcoming appointments in the next 7 days.'
+            'You have no events scheduled for today.'
         );
 
         return;
     }
 
     // Display each appointment
-    upcomingEvents.forEach(event => {
+    todaysEvents.forEach(event => {
 
         const reminder = document.createElement('div');
 
