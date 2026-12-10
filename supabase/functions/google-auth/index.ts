@@ -38,7 +38,7 @@ async function hashState(state: string): Promise<string> {
 
 export default {
   fetch: withSupabase(
-    { auth: ["publishable"] },
+    { auth: "user" },
     async (req, ctx) => {
 
       // Only allow POST requests

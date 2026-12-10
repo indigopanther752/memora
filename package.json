@@ -17,5 +17,8 @@
   "bugs": {
     "url": "https://github.com/indigopanther752/team-3-project-name/issues"
   },
-  "homepage": "https://github.com/indigopanther752/team-3-project-name#readme"
+  "homepage": "https://github.com/indigopanther752/team-3-project-name#readme",
+  "dependencies": {
+    "@supabase/supabase-js": "^2.119.2"
+  }
 }

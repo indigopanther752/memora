@@ -178,9 +178,13 @@ Deno.serve(async (req) => {
 
     const returnUrl = new URL(appUrl);
 
+    const isLocalDevelopment =
+      returnUrl.hostname === "localhost" ||
+      returnUrl.hostname === "127.0.0.1";
+
     if (
       returnUrl.protocol !== "https:" &&
-      returnUrl.hostname !== "localhost"
+      !isLocalDevelopment
     ) {
       throw new Error("APP_URL must use HTTPS");
     }

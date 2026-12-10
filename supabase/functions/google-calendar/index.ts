@@ -255,7 +255,7 @@ async function getValidAccessToken(
 
 export default {
   fetch: withSupabase(
-    { auth: ["publishable"] },
+    { auth: "user" },
     async (req, ctx) => {
 
       try {
@@ -275,12 +275,22 @@ export default {
           error: authError,
         } = await ctx.supabase.auth.getUser();
 
+        
         if (authError || !user) {
-          return Response.json(
-            { error: "Unauthorized" },
-            { status: 401 }
-          );
-        }
+
+          console.error("Supabase authentication failed:", {
+          errorName: authError?.name,
+          errorMessage: authError?.message,
+          errorStatus: authError?.status,
+          userFound: !!user,
+        });
+
+        return Response.json(
+          { error: "Unauthorized" },
+          { status: 401 }
+        );
+      }
+
 
         // GET VALID ACCESS TOKEN
 
