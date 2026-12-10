@@ -1,0 +1,24 @@
+{
+  "name": "team-3-project-name-1",
+  "version": "1.0.0",
+  "description": "",
+  "main": "mood.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/indigopanther752/team-3-project-name.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/indigopanther752/team-3-project-name/issues"
+  },
+  "homepage": "https://github.com/indigopanther752/team-3-project-name#readme",
+  "dependencies": {
+    "@supabase/supabase-js": "^2.119.2"
+  }
+}

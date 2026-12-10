@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Memora - Google Calendar</title>
+
+    <link rel="stylesheet" href="shared.css">
+    <link rel="stylesheet" href="calendar.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Abhaya+Libre:wght@800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <header>
+        <a href="index.html">← Back to Home</a>
+    </header>
+
+    <main class="calendar-page">
+
+        <h1>Google Calendar</h1>
+
+        <p>
+            Connect your Google account to view your existing calendar events.
+        </p>
+
+        <button id="connectGoogle" type="button">
+            Connect Google Calendar
+        </button>
+
+        <div id="calendarStatus" aria-live="polite"></div>
+
+        <div id="calendarDisplay"></div>
+
+    </main>
+
+    <!-- Load Supabase library first -->
+    <script src="supabase.js"></script>
+
+    <!-- Initialize Supabase -->
+    <script>
+        const SUPABASE_URL =
+            'https://wmdtjluxbobbpriiuctv.supabase.co';
+
+        const SUPABASE_PUBLISHABLE_KEY =
+            'sb_publishable_bO577SIYEYbfl5FRXAfLvA_e2Bvu7wd';
+
+        window.supabaseClient = supabase.createClient(
+            SUPABASE_URL,
+            SUPABASE_PUBLISHABLE_KEY
+        );
+
+        console.log('Supabase connected on calendar page!');
+    </script>
+
+    <!-- Load calendar functionality last -->
+    <script src="calendar.js"></script>
+
+</body>
+
+</html>
