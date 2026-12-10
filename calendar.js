@@ -262,39 +262,72 @@ function displayCalendarEvents(events, calendarName, timeZone) {
 
         const isAllDay = !event.start?.dateTime;
 
-        const formatOptions = isAllDay
-            ? {
+        
+        let startFormatted;
+        let endFormatted;
+
+        if (isAllDay) {
+
+        // Preserve Google Calendar's original calendar dates.
+        // Do not convert all-day dates through UTC.
+
+        const formatAllDayDate = (dateString) => {
+            const [year, month, day] = dateString
+                .split('-')
+                .map(Number);
+
+            const localDate = new Date(year, month - 1, day);
+
+            return localDate.toLocaleDateString('en-US', {
                 year: 'numeric',
                 month: 'long',
-                day: 'numeric',
-                timeZone: timeZone
-            }
-            : {
-                year: 'numeric',
-                month: 'long',
-                day: 'numeric',
-                hour: 'numeric',
-                minute: '2-digit',
-                timeZone: timeZone
-            };
+                day: 'numeric'
+            });
+        };
+
+        startFormatted = formatAllDayDate(startValue);
+
+        // Google Calendar's all-day end date is exclusive.
+        const [endYear, endMonth, endDay] = endValue
+            .split('-')
+            .map(Number);
+
+        const inclusiveEndDate = new Date(
+            endYear,
+            endMonth - 1,
+            endDay - 1
+        );
+
+        endFormatted = formatAllDayDate(
+        `${inclusiveEndDate.getFullYear()}-${String(inclusiveEndDate.getMonth() + 1).padStart(2, '0')}-${String(inclusiveEndDate.getDate()).padStart(2, '0')}`
+        );
+
+        } else {
+
+        // Keep existing timezone handling for timed events.
+        const formatOptions = {
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric',
+            hour: 'numeric',
+            minute: '2-digit',
+            timeZone: timeZone
+        };
 
         const startDate = new Date(startValue);
         const endDate = new Date(endValue);
 
-        if (isAllDay) {
-            // Google Calendar all-day end dates are exclusive.
-            endDate.setUTCDate(endDate.getUTCDate() - 1);
-        }
-
-        const startFormatted = startDate.toLocaleString(
+        startFormatted = startDate.toLocaleString(
             'en-US',
             formatOptions
         );
 
-        const endFormatted = endDate.toLocaleString(
+        endFormatted = endDate.toLocaleString(
             'en-US',
             formatOptions
         );
+    }
+
 
         dateTime.textContent = isAllDay
             ? startFormatted === endFormatted
