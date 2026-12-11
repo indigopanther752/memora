@@ -1,6 +1,6 @@
+
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -27,7 +27,7 @@
         <h1>Google Calendar</h1>
 
         <p>
-            Connect your Google account to view your existing calendar events.
+            View your upcoming events and keep track of important moments.
         </p>
 
         <button id="connectGoogle" type="button">
@@ -36,14 +36,61 @@
 
         <div id="calendarStatus" aria-live="polite"></div>
 
-        <div id="calendarDisplay"></div>
+        <!-- Monthly Calendar -->
+        <section id="calendar-section">
+
+            <div class="calendar-navigation">
+
+                <button id="prevMonth" type="button" aria-label="Previous month">
+                    ←
+                </button>
+
+                <h2 id="monthYear"></h2>
+
+                <button id="nextMonth" type="button" aria-label="Next month">
+                    →
+                </button>
+
+            </div>
+
+            <button id="todayBtn" type="button">
+                Today
+            </button>
+
+            <div class="calendar-grid">
+
+                <div class="calendar-weekday">Sun</div>
+                <div class="calendar-weekday">Mon</div>
+                <div class="calendar-weekday">Tue</div>
+                <div class="calendar-weekday">Wed</div>
+                <div class="calendar-weekday">Thu</div>
+                <div class="calendar-weekday">Fri</div>
+                <div class="calendar-weekday">Sat</div>
+
+                <div id="calendarDays"></div>
+
+            </div>
+
+        </section>
+
+        <!-- Events for Selected Date -->
+        <section id="selected-day-section">
+
+            <h2 id="selectedDateHeading">
+                Today's Events
+            </h2>
+
+            <div id="selectedDayEvents">
+                Loading your events...
+            </div>
+
+        </section>
 
     </main>
 
-    <!-- Load Supabase library first -->
+    <!-- Supabase -->
     <script src="supabase.js"></script>
 
-    <!-- Initialize Supabase -->
     <script>
         const SUPABASE_URL =
             'https://wmdtjluxbobbpriiuctv.supabase.co';
@@ -59,9 +106,8 @@
         console.log('Supabase connected on calendar page!');
     </script>
 
-    <!-- Load calendar functionality last -->
+    <!-- Calendar functionality -->
     <script src="calendar.js"></script>
 
 </body>
-
 </html>
